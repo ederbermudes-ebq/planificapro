@@ -1,4 +1,4 @@
-name = "planificapro-api"
+name = "planificapro-ia"
 main = "worker.js"
 compatibility_date = "2026-12-17"
 
