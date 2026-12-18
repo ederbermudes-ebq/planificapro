@@ -25,3 +25,4 @@ El modelo se configura con `GEMINI_MODEL` en `wrangler.toml`; puede cambiarse si
 ## Estado
 Este kit es un esqueleto funcional de integración, pero requiere configurar la clave, desplegar el Worker y alojar el HTML. No incluye cuentas de usuario, base de datos, pagos, control de consumo por docente ni exportación DOCX. Antes de venderlo, añade autenticación, límites por usuario, registro de uso y política de privacidad.
 Primera implementación de PlanificaPro.
+PlanificaPro: proyecto en construcción.
