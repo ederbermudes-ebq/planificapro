@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlanificaPro IA</title>
+<style>
+:root{--b:#173d79;--b2:#2459a6;--bg:#f3f6fb;--line:#dce4ef;--ink:#182438;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 system-ui;color:var(--ink)}header{background:linear-gradient(120deg,#102d5b,var(--b2));color:white;padding:22px max(18px,calc((100% - 1000px)/2))}header h1{margin:0;font-size:26px}header p{margin:4px 0;color:#dbeafe}main{max-width:1000px;margin:22px auto;padding:0 15px;display:grid;grid-template-columns: minmax(280px,.85fr) minmax(300px,1.15fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 18px #1e3a5f0b}h2{font-size:18px;color:var(--b);margin:0 0 12px}label{display:block;font-weight:650;font-size:13px;margin:11px 0 5px}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;color:var(--ink);background:white}textarea{min-height:68px;resize:vertical}button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer}.primary{background:var(--b);color:white;width:100%;margin-top:15px}.secondary{background:#eaf0f9;color:var(--b)}.actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}.muted{font-size:12px;color:var(--muted)}#output{white-space:pre-wrap;line-height:1.65}.empty{color:var(--muted);padding:30px 5px;text-align:center}.status{margin-top:10px;font-size:13px;color:var(--muted)}@media(max-width:730px){main{grid-template-columns:1fr;margin:14px auto}header{padding:18px}}@media print{body{background:white}header{background:white;color:black;padding:0 0 12px}header p{color:#333}main{display:block;margin:0;padding:0}.form{display:none}.card{border:0;box-shadow:none;padding:0}.actions,.status,.muted{display:none!important}}
+</style></head><body>
+<header><h1>PlanificaPro</h1><p>Planea mejor. Enseña con propósito.</p></header>
+<main><section class="card form"><h2>Diseña tu planeación</h2>
+<label>Área</label><select id="area"><option>Lengua Castellana</option><option>Matemáticas</option><option>Ciencias Naturales</option><option>Ciencias Sociales</option><option>Inglés</option><option>Educación Física</option><option>Tecnología e Informática</option><option>Otra área</option></select>
+<label>Grado</label><select id="grado"><option>6°</option><option selected>7°</option><option>8°</option><option>9°</option><option>10°</option><option>11°</option><option>Preescolar</option><option>1°</option><option>2°</option><option>3°</option><option>4°</option><option>5°</option></select>
+<label>Tema</label><input id="tema" value="Comprensión lectora">
+<label>Duración</label><select id="duracion"><option>1 hora</option><option selected>2 horas</option><option>3 horas</option><option>4 horas</option><option>Una semana</option><option>Dos semanas</option></select>
+<label>Modelo pedagógico</label><select id="modelo"><option>Constructivismo</option><option>Aprendizaje significativo</option><option>Aprendizaje basado en proyectos (ABP)</option><option>Aprendizaje basado en problemas</option><option>Aprendizaje cooperativo</option><option>Enfoque por competencias</option><option>Diseño Universal para el Aprendizaje (DUA)</option><option>Modelo personalizado</option></select>
+<label>Competencia</label><select id="competencia"><option>Interpretativa</option><option>Argumentativa</option><option>Propositiva</option><option>Comunicativa</option><option>Pensamiento crítico</option><option>Resolución de problemas</option></select>
+<label>Aprendizaje esperado</label><textarea id="aprendizaje">Identifica información explícita e implícita en diferentes tipos de textos.</textarea>
+<label>Estándar, DBA o referente MEN (opcional)</label><textarea id="referente" placeholder="Pega un referente oficial previamente verificado."></textarea>
+<label>Contexto del grupo</label><textarea id="contexto">Grupo con diferentes ritmos de aprendizaje.</textarea>
+<label>Recursos disponibles</label><input id="recursos" placeholder="Tablero, celulares, fotocopias, biblioteca...">
+<button class="primary" id="generate">Generar con inteligencia artificial</button><p class="muted">La clave de Gemini se guarda en el servidor, nunca en este archivo. El backend debe estar desplegado y configurado.</p>
+</section><section class="card"><h2>Planeación generada</h2><div id="output" class="empty">Completa los datos y genera tu planeación. El resultado aparecerá aquí.</div><div id="status" class="status"></div><div class="actions"><button class="secondary" onclick="copyPlan()">Copiar</button><button class="secondary" onclick="window.print()">Imprimir / Guardar PDF</button></div></section></main>
+<script>
+const API_URL = "PEGA_AQUI_LA_URL_DE_TU_WORKER/api/plan";
+const ids=["area","grado","tema","duracion","modelo","competencia","aprendizaje","referente","contexto","recursos"];
+let lastPlan="";
+document.getElementById("generate").addEventListener("click", async()=>{
+ const data=Object.fromEntries(ids.map(id=>[id,document.getElementById(id).value.trim()]));
+ if(!data.tema||!data.aprendizaje){alert("Completa el tema y el aprendizaje esperado.");return;}
+ if(API_URL.startsWith("PEGA_AQUI")){alert("Primero configura la dirección de tu backend siguiendo INSTRUCCIONES.md.");return;}
+ const btn=document.getElementById("generate"),out=document.getElementById("output"),status=document.getElementById("status");
+ btn.disabled=true;btn.textContent="Generando...";status.textContent="La IA está preparando la planeación.";
+ try{
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+  const result=await response.json();
+  if(!response.ok) throw new Error(result.error||"No se pudo generar la planeación.");
+  lastPlan=result.plan;out.className="";out.textContent=lastPlan;status.textContent="Generada con "+(result.model||"Gemini")+". Revísala y ajústala antes de aplicarla.";
+ }catch(err){status.textContent="";out.className="";out.textContent="No se pudo generar la planeación.\n\n"+err.message;}
+ finally{btn.disabled=false;btn.textContent="Generar con inteligencia artificial";}
+});
+async function copyPlan(){if(!lastPlan){alert("Primero genera una planeación.");return;}try{await navigator.clipboard.writeText(lastPlan);alert("Planeación copiada.");}catch{alert("No fue posible copiar automáticamente.");}}
+</script></body></html>

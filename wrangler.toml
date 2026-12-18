@@ -1,0 +1,8 @@
+name = "planificapro-api"
+main = "worker.js"
+compatibility_date = "2026-12-17"
+
+[vars]
+GEMINI_MODEL = "gemini-3.8-flash"
+# Cuando publiques el frontend en un dominio, define ALLOWED_ORIGIN con ese origen.
+# Ejemplo: ALLOWED_ORIGIN = "https://tusitio.pages.dev"
