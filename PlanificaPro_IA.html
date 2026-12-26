@@ -19,7 +19,7 @@
 <button class="primary" id="generate">Generar con inteligencia artificial</button><p class="muted">La clave de Gemini se guarda en el servidor, nunca en este archivo. El backend debe estar desplegado y configurado.</p>
 </section><section class="card"><h2>Planeación generada</h2><div id="output" class="empty">Completa los datos y genera tu planeación. El resultado aparecerá aquí.</div><div id="status" class="status"></div><div class="actions"><button class="secondary" onclick="copyPlan()">Copiar</button><button class="secondary" onclick="window.print()">Imprimir / Guardar PDF</button></div></section></main>
 <script>
-const API_URL = "PEGA_AQUI_LA_URL_DE_TU_WORKER/api/plan";
+const API_URL = "https://planificapro-ia.ederbermudes.workers.dev/api/plan";
 const ids=["area","grado","tema","duracion","modelo","competencia","aprendizaje","referente","contexto","recursos"];
 let lastPlan="";
 document.getElementById("generate").addEventListener("click", async()=>{
